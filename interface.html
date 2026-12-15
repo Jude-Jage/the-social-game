@@ -363,6 +363,21 @@
     </div>
   </div>
 
+  <section class="panel" id="gameplayPanel">
+    <h2>Your Story</h2>
+    <p class="hint" id="gameStatus" role="status" aria-live="polite">Your new life is ready to begin.</p>
+    <label for="responseEl">STORY</label>
+    <textarea id="responseEl" rows="16" readonly placeholder="Your story will appear here..."></textarea>
+    <div class="field">
+      <label for="playerActionEl">WHAT DO YOU DO?</label>
+      <textarea id="playerActionEl" rows="3" placeholder="Describe your character's action, words, or decision..."></textarea>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+      <button type="button" id="generateBtn" onclick="generate()">Begin Story</button>
+      <button type="button" id="continueBtn" onclick="continueGame()">Continue</button>
+    </div>
+  </section>
+
   <div class="tabs">
     <button onclick="showTab('overview')">Overview</button>
     <button onclick="showTab('profile')">Profile</button>
@@ -466,6 +481,14 @@
 
     root.querySelector("#creator").classList.add("hidden");
     root.querySelector("#dashboard").classList.remove("hidden");
+
+    // Start the opening scene only after the player confirms their character.
+    if (typeof generate === "function") {
+      generate();
+    } else {
+      root.querySelector("#gameStatus").textContent =
+        "The story engine is not connected yet. Please check the generator setup.";
+    }
   };
 
   window.showTab = function (name) {
