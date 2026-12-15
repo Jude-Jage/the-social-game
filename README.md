@@ -12,7 +12,7 @@ This repository stores a source backup of the Perchance game.
 
 The live game remains hosted on Perchance. These files are a backup and development source. Editing files here does not change the live Perchance generator. To publish changes, the updated generator code and interface must also be saved in Perchance.
 
-The current source includes the character creator, story-style choices, dashboard shell, random-character helper, and browser save/import/export controls. The generator prompt references gameplay controls such as story output and player action fields. Verify those controls exist before treating the gameplay loop as complete.
+The current interface includes the character creator, story-style choices, dashboard shell, random-character helper, and browser save/import/export controls. Source review found that the generator expects playerActionEl, generateBtn, continueBtn, and gameStatus elements, but the exported interface does not currently define them. The gameplay loop is therefore incomplete and needs a controlled implementation pass.
 
 ## Starting rules
 
