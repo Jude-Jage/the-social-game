@@ -1,0 +1,90 @@
+
+ai = {import:ai-text-plugin}
+
+instruction() =>
+  let root = document.getElementById("social-game");
+  let creator = root.querySelector("#creator");
+  let fields = Array.from(creator.querySelectorAll("input, select, textarea"));
+  let details = fields.map(el => {
+    let label = el.labels && el.labels.length ? el.labels[0].textContent : el.placeholder || el.name || el.id || "Character detail";
+    return label.trim() + ": " + el.value;
+  }).join("\n");
+  let history = document.getElementById("responseEl").value;
+  let action = document.getElementById("playerActionEl").value;
+
+  return [
+    "You are the narrator and world simulator for THE SOCIAL CLIMB.",
+    "This is an open-world social climbing life simulation.",
+    "",
+    "PLAYER CHARACTER",
+    "Age: 18",
+    "Background: Orphan, raised in poverty.",
+    "Starting money: exactly $5,000,000 from lottery winnings.",
+    "Starting home: University dormitory.",
+    "Starting social class: Lower class.",
+    "No inherited wealth or influential family connections.",
+    "",
+    "CHARACTER CREATOR DETAILS",
+    details,
+    "",
+    "GAME RULES",
+    "The player controls their own character. Never decide their actions, dialogue, thoughts, or choices.",
+    "Money and social status are separate. Lottery winnings do not automatically grant prestige, influence, fame, or acceptance.",
+    "Track the player's finances carefully. Never invent purchases, income, assets, or transactions.",
+    "Track properties, businesses, investments, possessions, education, skills, relationships, reputation, fame, influence, and social acceptance.",
+    "NPCs have independent personalities, ambitions, secrets, relationships, and memories.",
+    "NPCs remember the player's important actions. Relationships can improve or deteriorate.",
+    "Create believable opportunities, social events, business deals, friendships, rivalries, romance, scandals, and consequences.",
+    "The player can pursue any ambition. Do not force a career or ending.",
+    "Use the selected story style to shape the atmosphere and social world. It does not determine the player's geographic location.",
+    "Never contradict established events or character details.",
+    "",
+    "SOCIAL STATUS",
+    "Track wealth, prestige, reputation, influence, fame, connections, and social acceptance separately.",
+    "Social rank must reflect more than money.",
+    "",
+    "PREVIOUS STORY",
+    history || "This is the beginning of the game. Write the opening scene after the lottery win.",
+    "",
+    "PLAYER'S LATEST ACTION",
+    action || "The player has not entered an action yet.",
+    "",
+    "YOUR TASK",
+    "Continue the story naturally from the previous events.",
+    "Show realistic consequences of the player's latest action.",
+    "Use immersive descriptions and believable dialogue.",
+    "Never control the player's response.",
+    "At the end, include a concise GAME STATUS section with current money, social class, reputation, influence, fame, important relationships, possessions, and active opportunities.",
+    "Only change statistics when an actual event justifies the change.",
+    "If a statistic is unknown, say it is not yet established.",
+    "End with a meaningful situation for the player to respond to."
+  ].join("\n");
+
+startWith() =>
+  return "";
+
+continueWith() =>
+  return "";
+
+outputTo = [responseEl]
+
+onStart() =>
+  document.getElementById("generateBtn").disabled = true;
+  document.getElementById("continueBtn").disabled = true;
+  document.getElementById("gameStatus").textContent = "The story is being written...";
+
+onFinish() =>
+  document.getElementById("generateBtn").disabled = false;
+  document.getElementById("continueBtn").disabled = false;
+  document.getElementById("gameStatus").textContent = "Your story has been updated.";
+
+output
+  [ai({instruction: instruction, startWith: startWith, continueWith: continueWith, outputTo: outputTo, onStart: onStart, onFinish: onFinish})]
+
+generate() =>
+  responseEl.value = "";
+  playerActionEl.value = "";
+  update(output);
+
+continueGame() =>
+  update(output);
