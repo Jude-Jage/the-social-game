@@ -66,18 +66,22 @@ startWith() =>
 continueWith() =>
   return "";
 
-outputTo = [responseEl]
+outputTo = [turnOutput]
 
 onStart() =>
   document.getElementById("generateBtn").disabled = true;
   document.getElementById("continueBtn").disabled = true;
   document.getElementById("gameStatus").textContent = "The story is being written...";
+  document.getElementById("turnOutput").value = "";
 
-onFinish() =>
+onFinish(data) =>
+  let story = document.getElementById("responseEl");
+  let next = data.generatedText || data.text || document.getElementById("turnOutput").value;
+  story.value = story.value ? story.value + "\\n\\n" + next : next;
+  document.getElementById("playerActionEl").value = "";
   document.getElementById("generateBtn").disabled = false;
   document.getElementById("continueBtn").disabled = false;
-  document.getElementById("gameStatus").textContent = "Your story has been updated.";
-
+  document.getElementById("gameStatus").textContent = "Your story has been updated. What do you do next?";
 output
   [ai({instruction: instruction, startWith: startWith, continueWith: continueWith, outputTo: outputTo, onStart: onStart, onFinish: onFinish})]
 
@@ -87,4 +91,9 @@ generate() =>
   update(output);
 
 continueGame() =>
+  let action = document.getElementById("playerActionEl").value.trim();
+  if(!action) {
+    document.getElementById("gameStatus").textContent = "Enter an action before continuing.";
+    return;
+  }
   update(output);
