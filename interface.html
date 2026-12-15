@@ -1,0 +1,803 @@
+
+<div id="social-game">
+<style>
+#social-game {
+  font-family: Georgia, serif;
+  color: #40372d;
+  background: #f8f5ef;
+  padding: 22px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#social-game * { box-sizing: border-box; }
+#social-game h1 {
+  text-align: center;
+  letter-spacing: 4px;
+  font-size: 27px;
+  color: #80643d;
+}
+#social-game h2 {
+  color: #80643d;
+  border-bottom: 1px solid #d9cbb5;
+  padding-bottom: 9px;
+}
+#social-game .subtitle {
+  text-align: center;
+  color: #8b8173;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+#social-game .panel {
+  background: #fffdf9;
+  border: 1px solid #e5dac8;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 16px 0;
+}
+#social-game .field { margin: 13px 0; }
+#social-game label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #80643d;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+#social-game input,
+#social-game select,
+#social-game textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d9cbb5;
+  border-radius: 6px;
+  background: #fff;
+  color: #40372d;
+  font: inherit;
+}
+#social-game button {
+  background: #80643d;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font: inherit;
+}
+#social-game button:hover { background: #654d2d; }
+#social-game .start-button {
+  width: 100%;
+  margin-top: 18px;
+  font-size: 16px;
+}
+#social-game .hint {
+  color: #81776a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#social-game .style-list {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0;
+}
+#social-game details {
+  background: #f7f2e9;
+  border: 1px solid #e5dac7;
+  border-radius: 7px;
+  padding: 11px;
+}
+#social-game summary {
+  cursor: pointer;
+  color: #705431;
+  font-weight: bold;
+}
+#social-game details p {
+  font: 13px/1.6 Arial, sans-serif;
+  color: #625b50;
+  margin: 10px 0 2px;
+}
+#social-game .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+#social-game .tabs button {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+#social-game .stat {
+  background: #f7f2e9;
+  border-radius: 7px;
+  padding: 12px;
+  margin: 7px 0;
+}
+#social-game .hidden { display: none !important; }
+#social-game .gold { color: #92713d; }
+#social-game .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 12px;
+}
+</style>
+
+<h1>THE SOCIAL CLIMB</h1>
+<div class="subtitle">A LIFE OF WEALTH, POWER & INFLUENCE</div>
+
+<div id="creator">
+  <div class="panel">
+    <h2>Your Identity</h2>
+    <p class="hint">Your story begins at eighteen. You have spent your life struggling financially. Now, an unexpected lottery win has changed your circumstances.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label>FIRST NAME</label>
+        <input id="firstName" placeholder="First name">
+      </div>
+      <div class="field">
+        <label>LAST NAME</label>
+        <input id="lastName" placeholder="Last name">
+      </div>
+      <div class="field">
+        <label>GENDER</label>
+        <select id="gender">
+          <option>Woman</option>
+          <option>Man</option>
+          <option>Non-binary</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>PRONOUNS</label>
+        <select id="pronouns">
+          <option>She/Her</option>
+          <option>He/Him</option>
+          <option>They/Them</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Appearance</h2>
+    <div class="grid">
+      <div class="field">
+        <label>HAIR COLOR</label>
+        <select id="hair">
+          <option>Black</option><option>Brown</option>
+          <option>Blonde</option><option>Red</option>
+          <option>Gray</option><option>Dyed / Unusual</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>HAIRSTYLE</label>
+        <select id="hairstyle">
+          <option>Long</option><option>Short</option>
+          <option>Wavy</option><option>Curly</option>
+          <option>Straight</option><option>Buzz cut</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>EYE COLOR</label>
+        <select id="eyes">
+          <option>Brown</option><option>Blue</option>
+          <option>Green</option><option>Hazel</option>
+          <option>Gray</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>SKIN TONE</label>
+        <select id="skin">
+          <option>Fair</option><option>Light</option>
+          <option>Medium</option><option>Olive</option>
+          <option>Tan</option><option>Brown</option>
+          <option>Deep</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>HEIGHT</label>
+        <select id="height">
+          <option>Short</option><option>Below average</option>
+          <option>Average</option><option>Tall</option>
+          <option>Very tall</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>BODY TYPE</label>
+        <select id="body">
+          <option>Slim</option><option>Athletic</option>
+          <option>Average</option><option>Curvy</option>
+          <option>Muscular</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>DISTINGUISHING FEATURES</label>
+      <input id="features" placeholder="Tattoos, freckles, glasses, scars...">
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Personality & Style</h2>
+    <div class="field">
+      <label>PERSONALITY TRAITS</label>
+      <input id="personality" placeholder="Ambitious, charming, calculating, kind...">
+    </div>
+    <div class="field">
+      <label>PERSONAL FASHION STYLE</label>
+      <select id="fashion">
+        <option>Classic and elegant</option>
+        <option>Old money</option>
+        <option>Quiet luxury</option>
+        <option>Streetwear</option>
+        <option>Trendy and fashionable</option>
+        <option>Glamorous</option>
+        <option>Minimalist</option>
+        <option>Alternative</option>
+        <option>Custom</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Your Story Style</h2>
+    <p class="hint">Choose the type of wealthy world you want to experience. This changes the atmosphere, characters, social customs, drama, opportunities and conflicts in your story. It does not decide your hometown or university.</p>
+
+    <div class="style-list">
+      <details>
+        <summary>K-Drama Wealth</summary>
+        <p>Powerful chaebol families, corporate heirs, luxury penthouses, family rivalries, exclusive galas, secret relationships and dramatic scandals. Reputation and family influence carry enormous weight.</p>
+      </details>
+      <details>
+        <summary>American Wealth Drama</summary>
+        <p>Wall Street, celebrity culture, business empires, elite universities, luxury estates, expensive parties and ruthless competition. Ambition, money and public image can open doors.</p>
+      </details>
+      <details>
+        <summary>J-Drama Wealth</summary>
+        <p>Influential business families, prestigious companies, refined luxury, traditional expectations, complicated relationships and competition between established families and ambitious newcomers.</p>
+      </details>
+      <details>
+        <summary>C-Drama Wealth</summary>
+        <p>Corporate dynasties, wealthy heirs, luxury brands, family politics, glamorous events, business rivalries and complicated romances.</p>
+      </details>
+      <details>
+        <summary>British High Society</summary>
+        <p>Aristocratic families, inherited estates, private clubs, prestigious traditions, exclusive social events, old-money etiquette and the struggle to gain acceptance among established elites.</p>
+      </details>
+      <details>
+        <summary>European Luxury Drama</summary>
+        <p>International fashion houses, historic estates, luxury brands, wealthy families, private collections, glamorous destinations and influential social circles.</p>
+      </details>
+      <details>
+        <summary>International Billionaire Lifestyle</summary>
+        <p>A global world of billionaires, luxury properties, international investments, private events, powerful connections and high-stakes business competition.</p>
+      </details>
+      <details>
+        <summary>Custom Style</summary>
+        <p>Create your own atmosphere. Decide what wealthy society looks like, what kind of drama exists and what lifestyle you want to experience.</p>
+      </details>
+    </div>
+
+    <div class="field">
+      <label>CHOOSE YOUR STORY STYLE</label>
+      <select id="storyStyle" onchange="document.getElementById('customStyle').classList.toggle('hidden',this.value!=='Custom Style')">
+        <option>K-Drama Wealth</option>
+        <option>American Wealth Drama</option>
+        <option>J-Drama Wealth</option>
+        <option>C-Drama Wealth</option>
+        <option>British High Society</option>
+        <option>European Luxury Drama</option>
+        <option>International Billionaire Lifestyle</option>
+        <option>Custom Style</option>
+      </select>
+    </div>
+    <div class="field hidden" id="customStyle">
+      <label>DESCRIBE YOUR CUSTOM STYLE</label>
+      <textarea id="customStyleText" rows="3" placeholder="Describe the world you want..."></textarea>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Your Education & Hometown</h2>
+    <div class="field">
+      <label>UNIVERSITY</label>
+      <select id="university">
+        <option>NYU</option><option>Columbia University</option>
+        <option>Harvard University</option><option>Yale University</option>
+        <option>Princeton University</option><option>Stanford University</option>
+        <option>USC</option><option>UCLA</option>
+        <option>University of Texas at Austin</option>
+        <option>University of Miami</option><option>University of Chicago</option>
+        <option>Oxford University</option><option>Cambridge University</option>
+        <option>Other</option><option>Not enrolled</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>MAJOR</label>
+      <select id="major">
+        <option>Business</option><option>Finance</option>
+        <option>Economics</option><option>Law</option>
+        <option>Fashion</option><option>Marketing</option>
+        <option>Communications</option><option>Psychology</option>
+        <option>Medicine</option><option>Art</option>
+        <option>Computer Science</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>HOMETOWN</label>
+      <select id="hometown">
+        <option>Houston</option><option>New York City</option>
+        <option>Los Angeles</option><option>Chicago</option>
+        <option>Miami</option><option>San Francisco</option>
+        <option>Dallas</option><option>London</option>
+        <option>Small town / Rural area</option><option>Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Your Starting Circumstances</h2>
+    <div class="stat">Age: 18</div>
+    <div class="stat">Family: Orphan. No living family support.</div>
+    <div class="stat">Background: Raised in poverty.</div>
+    <div class="stat">Home: University dormitory.</div>
+    <div class="stat">Lottery winnings: <span class="gold">$5,000,000</span></div>
+    <div class="stat">Starting social class: Lower class.</div>
+    <div class="stat">Influential connections: None.</div>
+    <p class="hint">Your lottery win gives you money. It does not automatically give you status, respect, connections or acceptance.</p>
+  </div>
+
+  <button class="start-button" onclick="startSocialGame()">BEGIN YOUR NEW LIFE</button>
+</div>
+
+<div id="dashboard" class="hidden">
+  <div class="panel">
+    <h2 id="welcome">Your New Life</h2>
+    <p class="hint">Your story begins now. Your choices shape your reputation, relationships, wealth and place in society.</p>
+    <div class="grid">
+      <div class="stat">Age<br><strong>18</strong></div>
+      <div class="stat">Bank balance<br><strong>$5,000,000</strong></div>
+      <div class="stat">Social class<br><strong>Lower class</strong></div>
+      <div class="stat">Connections<br><strong>0</strong></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button onclick="showTab('overview')">Overview</button>
+    <button onclick="showTab('profile')">Profile</button>
+    <button onclick="showTab('finances')">Finances</button>
+    <button onclick="showTab('inventory')">Inventory</button>
+    <button onclick="showTab('relations')">Relationships</button>
+    <button onclick="showTab('skills')">Skills</button>
+  </div>
+
+  <div id="tab-overview" class="panel">
+    <h2>Current Situation</h2>
+    <p>You are eighteen years old and living in a university dorm. You have just won five million dollars in the lottery.</p>
+    <p>You are still unknown to high society. Nobody important knows your name yet.</p>
+    <p>Your next decisions could change everything.</p>
+  </div>
+
+  <div id="tab-profile" class="panel hidden">
+    <h2>Character Profile</h2>
+    <div id="profileDetails"></div>
+  </div>
+
+  <div id="tab-finances" class="panel hidden">
+    <h2>Finances</h2>
+    <div class="stat">Available balance: $5,000,000</div>
+    <div class="stat">Assets: None recorded</div>
+    <div class="stat">Debt: $0</div>
+    <p class="hint">Your finances should change only when a purchase, payment, investment or income event occurs in the game.</p>
+  </div>
+
+  <div id="tab-inventory" class="panel hidden">
+    <h2>Inventory & Wardrobe</h2>
+    <p>Starting inventory: Personal belongings and university essentials.</p>
+    <p class="hint">New clothing, accessories, vehicles and possessions must be added through actual game events or purchases.</p>
+  </div>
+
+  <div id="tab-relations" class="panel hidden">
+    <h2>Relationships</h2>
+    <p>No influential connections yet.</p>
+    <p class="hint">People you meet can become friends, rivals, romantic partners, mentors or professional contacts. Their relationships and memories should develop over time.</p>
+  </div>
+
+  <div id="tab-skills" class="panel hidden">
+    <h2>Skills</h2>
+    <div class="stat">Social intelligence: Beginner</div>
+    <div class="stat">Business knowledge: Beginner</div>
+    <div class="stat">Financial literacy: Beginner</div>
+    <div class="stat">Negotiation: Beginner</div>
+    <div class="stat">Reputation: Unknown</div>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById("social-game");
+  if (!root || root.dataset.initialized) return;
+  root.dataset.initialized = "true";
+
+  window.startSocialGame = function () {
+    const get = id => root.querySelector("#" + id).value;
+    const first = get("firstName").trim();
+    const last = get("lastName").trim();
+
+    if (!first || !last) {
+      alert("Please enter your first and last name.");
+      return;
+    }
+
+    const style = get("storyStyle") === "Custom Style"
+      ? get("customStyleText").trim() || "Custom Style"
+      : get("storyStyle");
+
+    const profile = {
+      Name: first + " " + last,
+      Gender: get("gender"),
+      Pronouns: get("pronouns"),
+      Hair: get("hair") + ", " + get("hairstyle"),
+      Eyes: get("eyes"),
+      "Skin tone": get("skin"),
+      Height: get("height"),
+      "Body type": get("body"),
+      Features: get("features") || "Not specified",
+      Personality: get("personality") || "Not specified",
+      Fashion: get("fashion"),
+      "Story style": style,
+      University: get("university"),
+      Major: get("major"),
+      Hometown: get("hometown"),
+      Background: "Orphan, raised in poverty",
+      "Starting money": "$5,000,000"
+    };
+
+    root.querySelector("#welcome").textContent = "Welcome, " + first;
+    root.querySelector("#profileDetails").innerHTML =
+      Object.entries(profile).map(([key,value]) =>
+        '<div class="stat"><strong>' + key + ':</strong> ' +
+        String(value).replace(/[&<>"']/g, c => ({
+          "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+        }[c])) + '</div>'
+      ).join("");
+
+    root.querySelector("#creator").classList.add("hidden");
+    root.querySelector("#dashboard").classList.remove("hidden");
+  };
+
+  window.showTab = function (name) {
+    ["overview","profile","finances","inventory","relations","skills"].forEach(tab => {
+      root.querySelector("#tab-" + tab).classList.toggle("hidden", tab !== name);
+    });
+  };
+})();
+</script>
+
+<script>
+(function () {
+  const root = document.getElementById("social-game");
+  if (!root || root.dataset.saveSystemReady) return;
+  root.dataset.saveSystemReady = "true";
+
+  const SAVE_KEY = "theSocialClimbSave_v1";
+
+  const panel = document.createElement("section");
+  panel.className = "panel";
+  panel.id = "socialSavePanel";
+  panel.innerHTML = `
+    <h2>Save Your Progress</h2>
+    <p class="hint" id="saveStatus">Your progress will save automatically in this browser.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+      <button type="button" id="saveNow">Save Now</button>
+      <button type="button" id="loadNow">Load Save</button>
+      <button type="button" id="downloadSave">Download Save</button>
+      <button type="button" id="uploadSave">Import Save</button>
+    </div>
+    <input type="file" id="saveFileInput" accept=".json,application/json" hidden>
+  `;
+
+  root.appendChild(panel);
+
+  const status = panel.querySelector("#saveStatus");
+
+  function getSnapshot() {
+    const fields = {};
+    root.querySelectorAll("input, select, textarea").forEach((el, i) => {
+      if (el.type === "file") return;
+      fields[el.id || "field_" + i] = el.value;
+    });
+
+    const tabs = {};
+    ["overview", "profile", "finances", "inventory", "relations", "skills"]
+      .forEach(name => {
+        const el = root.querySelector("#tab-" + name);
+        if (el) tabs[name] = !el.classList.contains("hidden");
+      });
+
+    return {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      fields: fields,
+      creatorVisible: !root.querySelector("#creator").classList.contains("hidden"),
+      dashboardVisible: !root.querySelector("#dashboard").classList.contains("hidden"),
+      welcome: root.querySelector("#welcome").textContent,
+      profileDetails: root.querySelector("#profileDetails").innerHTML,
+      tabs: tabs,
+      story: root.querySelector("#responseEl")?.value || ""
+    };
+  }
+
+  function applySnapshot(data) {
+    if (!data || data.version !== 1 || !data.fields) {
+      throw new Error("This is not a valid Social Climb save file.");
+    }
+
+    Object.entries(data.fields).forEach(([id, value]) => {
+      const el = root.querySelector("#" + CSS.escape(id));
+      if (el && "value" in el) el.value = value;
+    });
+
+    root.querySelector("#creator").classList.toggle(
+      "hidden", !data.creatorVisible
+    );
+    root.querySelector("#dashboard").classList.toggle(
+      "hidden", !data.dashboardVisible
+    );
+
+    root.querySelector("#welcome").textContent = data.welcome || "Your New Life";
+    root.querySelector("#profileDetails").innerHTML = data.profileDetails || "";
+
+    if (data.tabs) {
+      Object.entries(data.tabs).forEach(([name, visible]) => {
+        const el = root.querySelector("#tab-" + name);
+        if (el) el.classList.toggle("hidden", !visible);
+      });
+    }
+
+    const story = root.querySelector("#responseEl");
+    if (story && data.story) story.value = data.story;
+
+    status.textContent = "Save loaded successfully.";
+  }
+
+  function saveGame(showMessage) {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(getSnapshot()));
+      if (showMessage) status.textContent = "Your game has been saved.";
+    } catch (error) {
+      status.textContent = "Could not save. Your browser storage may be full.";
+    }
+  }
+
+  function loadGame() {
+    try {
+      const saved = localStorage.getItem(SAVE_KEY);
+      if (!saved) {
+        status.textContent = "No saved game found in this browser.";
+        return;
+      }
+      applySnapshot(JSON.parse(saved));
+    } catch (error) {
+      status.textContent = "Could not load the save file.";
+    }
+  }
+
+  panel.querySelector("#saveNow").addEventListener("click", () => {
+    saveGame(true);
+  });
+
+  panel.querySelector("#loadNow").addEventListener("click", loadGame);
+
+  panel.querySelector("#downloadSave").addEventListener("click", () => {
+    const data = JSON.stringify(getSnapshot(), null, 2);
+    const blob = new Blob([data], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "the-social-climb-save.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    status.textContent = "Save file downloaded.";
+  });
+
+  panel.querySelector("#uploadSave").addEventListener("click", () => {
+    panel.querySelector("#saveFileInput").click();
+  });
+
+  panel.querySelector("#saveFileInput").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    try {
+      const data = JSON.parse(await file.text());
+      applySnapshot(data);
+      saveGame(false);
+      status.textContent = "Imported save and saved it in this browser.";
+    } catch (error) {
+      status.textContent = "That file could not be imported.";
+    }
+
+    event.target.value = "";
+  });
+
+  root.addEventListener("input", () => saveGame(false));
+  root.addEventListener("change", () => saveGame(false));
+
+  window.addEventListener("beforeunload", () => saveGame(false));
+
+  // Restore an existing save automatically.
+  if (localStorage.getItem(SAVE_KEY)) {
+    loadGame();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  const root = document.getElementById("social-game");
+  const creator = root?.querySelector("#creator");
+
+  if (!creator || creator.dataset.randomReady) return;
+  creator.dataset.randomReady = "true";
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "randomCharacterButton";
+  button.textContent = "🎲 Generate Random Character";
+  button.style.cssText = `
+    display:block;
+    width:100%;
+    margin:18px 0;
+    padding:16px;
+    background:#876638;
+    color:white;
+    border:0;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+  `;
+
+  const intro = creator.querySelector("p");
+  if (intro) intro.after(button);
+  else creator.prepend(button);
+
+  const random = array => array[Math.floor(Math.random() * array.length)];
+
+  const firstNames = [
+    "Isabella", "Charlotte", "Sofia", "Amelia", "Victoria",
+    "Olivia", "Camila", "Evelyn", "Audrey", "Madeline",
+    "Alexander", "Sebastian", "Julian", "Theodore", "Adrian",
+    "Nathaniel", "Lucas", "Gabriel", "Ethan", "Damien"
+  ];
+
+  const lastNames = [
+    "Montgomery", "Bennett", "Sinclair", "Wellington",
+    "Harrington", "Sterling", "Ashford", "Laurent",
+    "Whitmore", "Blackwood", "Crawford", "Vanderbilt",
+    "Reynolds", "Hayes", "Calloway", "Westbrook"
+  ];
+
+  const personalities = [
+    "Ambitious, charming, calculating, and fiercely independent.",
+    "Kind-hearted, intelligent, observant, and quietly competitive.",
+    "Confident, outgoing, charismatic, and adventurous.",
+    "Reserved, elegant, strategic, and difficult to impress.",
+    "Rebellious, witty, impulsive, and determined.",
+    "Perfectionistic, disciplined, competitive, and proud.",
+    "Flirtatious, social, persuasive, and secretly insecure.",
+    "Patient, clever, mysterious, and highly ambitious.",
+    "Romantic, artistic, sensitive, and idealistic.",
+    "Ruthless, confident, resourceful, and power-hungry."
+  ];
+
+  const features = [
+    "A small beauty mark beneath one eye",
+    "A distinctive smile",
+    "A delicate scar near the eyebrow",
+    "Naturally striking eyes",
+    "A graceful posture",
+    "A distinctive voice",
+    "A collection of small earrings",
+    "An unusually expressive face"
+  ];
+
+  const styles = [
+    "Old money elegance",
+    "Quiet luxury",
+    "Modern minimalist",
+    "Classic feminine",
+    "Streetwear luxury",
+    "Corporate chic",
+    "Romantic elegance",
+    "Bold designer fashion",
+    "Clean girl aesthetic",
+    "Dark academia"
+  ];
+
+  function getLabel(el) {
+    const label = el.id
+      ? creator.querySelector('label[for="' + CSS.escape(el.id) + '"]')
+      : null;
+
+    return (
+      label?.textContent ||
+      el.closest("label")?.textContent ||
+      el.parentElement?.querySelector("label")?.textContent ||
+      el.placeholder ||
+      ""
+    ).toLowerCase();
+  }
+
+  function setValue(el, value) {
+    el.value = value;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  button.addEventListener("click", () => {
+    const selects = [...creator.querySelectorAll("select")];
+
+    selects.forEach(el => {
+      const options = [...el.options].filter(option =>
+        option.value &&
+        !option.disabled &&
+        !/choose|select|other|custom/i.test(option.textContent)
+      );
+
+      if (options.length) {
+        setValue(el, random(options).value);
+      }
+    });
+
+    const inputs = [...creator.querySelectorAll("input:not([type=hidden]):not([type=button]):not([type=submit])")];
+
+    inputs.forEach(el => {
+      const label = getLabel(el);
+
+      if (/first name/.test(label)) {
+        setValue(el, random(firstNames));
+      } else if (/last name/.test(label)) {
+        setValue(el, random(lastNames));
+      } else if (/personality/.test(label)) {
+        setValue(el, random(personalities));
+      } else if (/distinguishing/.test(label) || /features/.test(label)) {
+        setValue(el, random(features));
+      } else if (/custom/.test(label)) {
+        setValue(el, "");
+      }
+    });
+
+    const textareas = [...creator.querySelectorAll("textarea")];
+
+    textareas.forEach(el => {
+      if (/personality/i.test(getLabel(el))) {
+        setValue(el, random(personalities));
+      } else if (/features/i.test(getLabel(el))) {
+        setValue(el, random(features));
+      }
+    });
+
+    const styleSelect = selects.find(el => /style/.test(getLabel(el)));
+    if (styleSelect) {
+      const options = [...styleSelect.options].filter(o =>
+        o.value && !/other|custom/i.test(o.textContent)
+      );
+      if (options.length) setValue(styleSelect, random(options).value);
+    }
+
+    button.textContent = "✓ Random Character Created!";
+    button.style.background = "#536c4b";
+
+    setTimeout(() => {
+      button.textContent = "🎲 Generate Random Character";
+      button.style.background = "#876638";
+    }, 2000);
+
+    root.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+})();
+</script>
