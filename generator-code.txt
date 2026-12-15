@@ -74,14 +74,18 @@ onStart() =>
   document.getElementById("gameStatus").textContent = "The story is being written...";
   document.getElementById("turnOutput").value = "";
 
-onFinish(data) =>
+onFinish() =>
   let story = document.getElementById("responseEl");
-  let next = data.generatedText || data.text || document.getElementById("turnOutput").value;
-  story.value = story.value ? story.value + "\n\n" + next : next;
-  document.getElementById("playerActionEl").value = "";
+  let generated = document.getElementById("turnOutput").value.trim();
+  if(generated) {
+    story.value = story.value ? story.value + "\n\n" + generated : generated;
+    document.getElementById("playerActionEl").value = "";
+    document.getElementById("gameStatus").textContent = "Your story has been updated. What do you do next?";
+  } else {
+    document.getElementById("gameStatus").textContent = "The story generator finished without returning text. Please try again.";
+  }
   document.getElementById("generateBtn").disabled = false;
   document.getElementById("continueBtn").disabled = false;
-  document.getElementById("gameStatus").textContent = "Your story has been updated. What do you do next?";
 output
   [ai({instruction: instruction, startWith: startWith, continueWith: continueWith, outputTo: outputTo, onStart: onStart, onFinish: onFinish})]
 
